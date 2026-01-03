@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header Section -->
+      <header class="header">
+        <h1>💰 Expense Tracker</h1>
+        <p class="subtitle">Track your spending easily</p>
+      </header>
+
+      <!-- Statistics Cards -->
+      <div class="stats-container">
+        <div class="stat-card">
+          <div class="stat-label">Total Expenses</div>
+          <div class="stat-value" id="total-amount">$0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">This Month</div>
+          <div class="stat-value" id="month-total">$0.00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Items</div>
+          <div class="stat-value" id="total-items">0</div>
+        </div>
+      </div>
+
+      <!-- Add Expense Form -->
+      <div class="form-container">
+        <h2>Add New Expense</h2>
+        <form id="expense-form">
+          <div class="form-group">
+            <label for="expense-name">Expense Name</label>
+            <input
+              type="text"
+              id="expense-name"
+              placeholder="e.g., Groceries, Coffee, Gas"
+              required
+            />
+          </div>
+          
+          <div class="form-group">
+            <label for="expense-amount">Amount ($)</label>
+            <input 
+              type="number"
+              id="expense-amount"
+              placeholder="0.00"
+              step="0.01"
+              min="0.01"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="expense-category">Category</label>
+            <select id="expense-category" required>
+              <option value="">Select a category</option>
+              <option value="food">🍔 Food & Dining</option>
+              <option value="transport">🚗 Transportation</option>
+              <option value="shopping">🛍️ Shopping</option>
+              <option value="bills">💳 Bills & Utilities</option>
+              <option value="entertainment">🎬 Entertainment</option>
+              <option value="health">🏥 Health & Fitness</option>
+              <option value="education">📚 Education</option>
+              <option value="other">📦 Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="expense-date">Date</label>
+            <input 
+              type="date"
+              id="expense-date"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <span>➕ Add Expense</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Filters Section -->
+      <div class="filters-container">
+        <h2>Your Expenses</h2>
+        <div class="filters">
+          <input 
+            type="text" 
+            id="search-input" 
+            placeholder="🔍 Search expenses..."
+            class="search-input"
+          />
+          <select id="category-filter" class="filter-select">
+            <option value="all">All Categories</option>
+            <option value="food">🍔 Food & Dining</option>
+            <option value="transport">🚗 Transportation</option>
+            <option value="shopping">🛍️ Shopping</option>
+            <option value="bills">💳 Bills & Utilities</option>
+            <option value="entertainment">🎬 Entertainment</option>
+            <option value="health">🏥 Health & Fitness</option>
+            <option value="education">📚 Education</option>
+            <option value="other">📦 Other</option>
+          </select>
+          <button id="clear-filters" class="btn-secondary">Clear Filters</button>
+        </div>
+      </div>
+
+      <!-- Expenses List -->
+      <div class="expenses-container">
+        <ul id="expense-list">
+          <!-- Expenses will be dynamically added here -->
+        </ul>
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon">📝</div>
+          <p>No expenses yet. Add your first expense above!</p>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
